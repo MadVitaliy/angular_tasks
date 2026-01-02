@@ -1,0 +1,25 @@
+{
+  "name": "kp5_grunt",
+  "version": "1.0.0",
+  "description": "kp5_grunt",
+  "main": "index.html",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "author": "Mad_Skipper",
+  "license": "ISC",
+  "devDependencies": {
+    "grunt": "^1.4.0",
+    "grunt-contrib-concat": "^1.0.1",
+    "grunt-contrib-cssmin": "^4.0.0",
+    "grunt-contrib-imagemin": "^4.0.0",
+    "grunt-contrib-jshint": "^3.0.0",
+    "grunt-contrib-less": "^3.0.0",
+    "grunt-contrib-uglify": "^5.0.1",
+    "grunt-contrib-watch": "^1.1.0",
+    "grunt-include-file": "^0.1.3",
+    "grunt-uncss": "^0.10.0",
+    "jshint-stylish": "^2.2.1"
+  },
+  "dependencies": {}
+}

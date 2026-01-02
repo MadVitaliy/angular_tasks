@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="en">
+
+<script>
+	var Theme_number = 1;
+	var Default_theme = 1;
+	var Ext = "less";
+	//var Ext = "css";
+
+	function getUrl(num) {
+		return "css/less.style" + num + ".css";
+	}
+
+	function getThemeNumber() {
+		Theme_number = Theme_number % 2 === 0 ? 1 : 2;
+		console.log(Theme_number);
+		return Theme_number;
+	}
+
+	function initialize() {
+		var link = document.createElement("link");
+		link.setAttribute("rel", "stylesheet");
+		link.setAttribute("href", getUrl(Default_theme));
+		document.head.appendChild(link);
+	}
+
+	function initListener() {
+		document
+			.querySelector(".mynav__theme")
+			.addEventListener("click", changeTheme);
+	}
+
+	function changeTheme() {
+		document.head
+			.querySelector("link")
+			.setAttribute("href", getUrl(getThemeNumber()));
+	}
+
+	initialize();
+
+	window.addEventListener("load", initListener);
+</script>
+	
+  <head>
+    <!-- Required meta tags -->
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+
+    
+	<link rel="stylesheet" href="css/style.min.css">
+    <title>Second try to create marge conflict</title>
+  </head>
+<body>
+     <!-- Optional JavaScript -->
+    <!-- jQuery first, then Popper.js, then Bootstrap JS -->
+	<script src="js/script.min.js"></script>
+	
+	<header>
+		<div class="container">
+			<nav class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top">
+				<a class="navbar-brand" href="index.html">
+					<img src="img/ph.jpg" width="40" height="40">
+				</a>
+				<button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+					<span class="navbar-toggler-icon"></span>
+				</button>
+	
+				<div class="collapse navbar-collapse" id="navbarSupportedContent">
+					<ul class="nav  mr-auto">
+						<li class="nav-item">
+							<a class="nav-link text-light" id="home-tab" data-toggle="tab" href="#home" role="tab" aria-controls="home" aria-selected="false">Главная</a>
+						</li>
+						<li class="nav-item">
+							<a class="nav-link text-light" id="gallery-tab" data-toggle="tab" href="#gallery" role="tab" aria-controls="gallery" aria-selected="false">Галерея</a>
+						</li>
+						<li class="nav-item">
+							<a class="nav-link text-light" id="testing-tab" data-toggle="tab" href="#testing" role="tab" aria-controls="testing" aria-selected="false">Тестирование</a>
+						</li>
+						<li class="nav-item">
+							<a class="nav-link text-light" id="contacts-tab" data-toggle="tab" href="#contacts" role="tab" aria-controls="contacts" aria-selected="false">Контакты</a>
+						</li>
+						<li class="nav-item">
+							<a class="nav-link text-light" id="less-tab" data-toggle="tab" href="#less" role="tab" aria-controls="tab" aria-selected="false">LESS</a>
+						</li>
+						<li class="nav-item">
+							<a class="nav-link text-light" id="basket-tab" data-toggle="tab" href="#basket" role="basket" aria-controls="tab" aria-selected="true">Basket</a>
+						</li>
+					</ul>
+	
+					<ul class="nav  ml-auto">
+						<li class="nav-item">
+							<a href="#" class="nav-link  text-light" data-toggle="modal" data-target="#exampleModal">Вход</a>
+						</li>
+					</ul>
+				</div>
+			</nav>
+		</div>
+	</header>
+	
+<div class="container">
+	<div class="tab-content">
+		<div class="tab-pane" id="home" role="tabpanel" aria-labelledby="home-tab">
+			@@include('_mainpage.html')
+		</div>
+
+		<div class="tab-pane" id="gallery" role="tabpanel" aria-labelledby="gallery-tab">
+			@@include('_gallerypage.html')
+		</div>
+
+		<div class="tab-pane" id="testing" role="tabpanel" aria-labelledby="testing-tab">
+			@@include('_testingpage.html')
+		</div>
+
+		<div class="tab-pane" id="contacts" role="tabpanel" aria-labelledby="gallery-tab">
+			@@include('_contactspage.html')
+		</div>
+		
+		<div class="tab-pane" id="less" role="tabpanel" aria-labelledby="less-tab">
+			@@include('_lesspage.html')
+		</div>
+
+		<div class="tab-pane active" id="basket" role="basket" aria-labelledby="basket-tab">
+			<div class="row py-2">
+				<div class="col-md-4 col-lg-3 col-xl-2 border bg-light">
+					<h4 class="p-1">Фильтры:</h4>
+					<div id = "myTools">
+					</div>
+					<h4>Корзина:</h4>
+					<p id="myBasket">В даннвй момент в корзина пустая</p>
+				</div>
+				<div class="col-md-8 col-lg-9 col-xl-10 border">
+					
+					<h4 class="text-center p-1">Каталог товаров:</h4>
+					<div class="container">
+						
+						<div class="row" id = "rowts">	
+							<script src="ts/script.js"></script>
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+		
+		<div class="modal" id="buyModal" tabindex="-1" role="dialog" aria-labelledby="buyModal" aria-hidden="true">
+			<div class="modal-dialog" role="document">
+				<div class="modal-content">
+					<div class="modal-header">
+						<h5 class="modal-title  m-1" id="exampleModalLabel">Купить этот товар?</h5>
+						<button class="close" type="button" data-dismiss="modal" aria-label="Close">
+							<span aria-hidden = "true">&times;</span>
+						</button>
+					</div>
+					<div class="modal-body">
+						<div class="container-fluid">
+							<form>
+								<label for="inputquantity">Сколько нужно? (Доступно </label>
+								<label id = "numberInStock"></label>
+								<label >)</label>
+								<input type="text" class="form-control" id="inputquantity" placeholder="Целые числа" value="1">
+								<small id="modlalMessag" class="form-text text-muted"></small>
+								<button type="button" id="modlalBtn" class="btn btn-primary my-3" value="1" onclick=myByBtn(this.value)>Отправить</button>
+							</form>
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+		
+		@@include('_exampleModal.html')
+		@@include('_footer.html')	
+	</div>
+</div>
+
+ </body>
+</html>
